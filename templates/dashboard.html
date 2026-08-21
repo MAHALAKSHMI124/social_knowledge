@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Learning Dashboard</h2>
+<p class="text-muted">A simple view of your contribution to organisational learning.</p>
+
+<div class="row g-3 mb-4">
+{% for label, value in [('Knowledge Posts', stats.posts), ('Likes Received', stats.likes), ('Comments Received', stats.comments), ('Community Members', stats.contributors)] %}
+<div class="col-md-3"><div class="stat-card"><h3>{{ value }}</h3><p>{{ label }}</p></div></div>
+{% endfor %}
+</div>
+
+<h4>My Knowledge Contributions</h4>
+{% for post in my_posts %}
+<div class="card mb-2">
+  <div class="card-body">
+    <a href="{{ url_for('post_detail', post_id=post['id']) }}"><h5>{{ post['title'] }}</h5></a>
+    <span class="badge bg-secondary">{{ post['category'] }}</span>
+    <span class="ms-3">👍 {{ post['like_count'] }} · 💬 {{ post['comment_count'] }}</span>
+  </div>
+</div>
+{% else %}
+<p>No posts yet. <a href="{{ url_for('create_post') }}">Share your first piece of knowledge.</a></p>
+{% endfor %}
+{% endblock %}

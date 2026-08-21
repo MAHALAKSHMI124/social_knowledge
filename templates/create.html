@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Share Knowledge{% endblock %}
+{% block content %}
+<div class="form-card mx-auto">
+<h2>Share Organisational Knowledge</h2>
+<p class="text-muted">Capture experience, best practices, lessons learned or useful resources.</p>
+<form method="post">
+  <label class="form-label">Title</label>
+  <input class="form-control mb-3" name="title" required>
+  <label class="form-label">Category</label>
+  <select class="form-select mb-3" name="category" required>
+    <option>Best Practice</option>
+    <option>Training</option>
+    <option>Technology</option>
+    <option>Process</option>
+    <option>Case Study</option>
+    <option>Lessons Learned</option>
+    <option>Other</option>
+  </select>
+  <label class="form-label">Knowledge / Experience</label>
+  <textarea class="form-control mb-3" name="content" rows="9" required></textarea>
+  <button class="btn btn-primary">Publish Knowledge</button>
+</form>
+</div>
+{% endblock %}

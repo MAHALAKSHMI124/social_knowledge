@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Knowledge Feed - KnowShare{% endblock %}
+{% block content %}
+<div class="hero p-5 mb-4 rounded-4">
+  <h1>Social Knowledge Sharing</h1>
+  <p class="lead">Turn employee experience into organisational knowledge through sharing, discussion and reuse.</p>
+  {% if current_user %}
+  <a class="btn btn-primary" href="{{ url_for('create_post') }}">Share what you know</a>
+  {% else %}
+  <a class="btn btn-primary" href="{{ url_for('register') }}">Join the platform</a>
+  {% endif %}
+</div>
+
+<form class="row g-2 mb-4">
+  <div class="col-md-7"><input class="form-control" name="q" value="{{ q }}" placeholder="Search knowledge..."></div>
+  <div class="col-md-3">
+    <select class="form-select" name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+      <option value="{{ c['category'] }}" {% if category == c['category'] %}selected{% endif %}>{{ c['category'] }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-dark w-100">Search</button></div>
+</form>
+
+<div class="row g-4">
+{% for post in posts %}
+<div class="col-md-6">
+  <div class="card h-100 shadow-sm">
+    <div class="card-body">
+      <span class="badge bg-info text-dark mb-2">{{ post['category'] }}</span>
+      <h4>{{ post['title'] }}</h4>
+      <p class="text-muted small">By {{ post['name'] }} · {{ post['department'] }} · {{ post['created_at'] }}</p>
+      <p>{{ post['content'][:220] }}{% if post['content']|length > 220 %}...{% endif %}</p>
+      <div class="d-flex justify-content-between">
+        <span>👍 {{ post['like_count'] }} &nbsp; 💬 {{ post['comment_count'] }}</span>
+        <a href="{{ url_for('post_detail', post_id=post['id']) }}" class="btn btn-outline-primary btn-sm">Read & discuss</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% else %}
+<div class="col-12"><div class="alert alert-info">No knowledge posts found.</div></div>
+{% endfor %}
+</div>
+{% endblock %}
